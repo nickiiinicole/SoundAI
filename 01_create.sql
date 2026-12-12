@@ -151,18 +151,23 @@ CREATE TABLE playlist(
 
 CREATE TABLE playlist_items(
 
-	playlist_id SERIAL, 
+	playlist_id INT NOT NULL, 
 	order_position INT NOT NULL, 
 	track_id INT, 
 	added_at DATE NOT NULL DEFAULT CURRENT_DATE, 
 	comment TEXT, 
 
-	CONSTRAINT pk_playlist_items PRIMARY KEY(playlist_id), 
+	CONSTRAINT pk_playlist_items PRIMARY KEY(playlist_id, order_position), 
 	CONSTRAINT chk_order_positions CHECK(order_position>0), 
 	CONSTRAINT fk_playlists_items FOREIGN KEY(playlist_id)
+	CONSTRAINT fk_playlist_items_tracks FOREIGN KEY(track_id)
 		REFERENCES playlist(playlist_id)
 		ON DELETE RESTRICT
 		ON UPDATE CASCADE
+		REFERENCES tracks(track_id)
+    	ON DELETE RESTRICT
+   		ON UPDATE CASCADE
+    
 );
 
 CREATE TABLE chat_sessions(
